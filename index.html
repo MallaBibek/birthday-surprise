@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday My Love ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #ff6b9d;
+    --light-pink: #fff0f5;
+    --dark: #421b32;
+    --rose: #e94d86;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff7fa;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Floating Hearts */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 100;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Common */
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 8vw, 70px);
+    color: var(--rose);
+    font-weight: normal;
+}
+
+.subtitle {
+    color: #a47a8d;
+    margin: 15px 0 40px;
+    font-size: 14px;
+}
+
+.primary-btn {
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff82ad, #e94d86);
+    color: white;
+    font-size: 15px;
+    box-shadow: 0 8px 25px #e94d8655;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #e94d8680;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 20% 20%, #ffd8e7, transparent 40%),
+        radial-gradient(circle at 80% 80%, #f7c7dc, transparent 40%),
+        linear-gradient(135deg, #fff5f8, #ffe2ed);
+    padding: 30px 20px;
+    position: relative;
+}
+
+.hero-small {
+    letter-spacing: 5px;
+    font-size: 11px;
+    color: #b75c83;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 115px);
+    line-height: 1.15;
+    font-weight: normal;
+    color: #e84c87;
+    text-shadow: 0 5px 20px #e84c8722;
+}
+
+.hero p {
+    color: #98677f;
+    margin: 25px 0 35px;
+    font-size: 15px;
+}
+
+.hero-decoration {
+    font-size: 35px;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.2); }
+}
+
+/* Navigation */
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff7faee;
+    backdrop-filter: blur(15px);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    border-bottom: 1px solid #f9d8e5;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #a64e76;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav a:hover {
+    color: var(--rose);
+}
+
+/* Letter */
+
+.letter-section {
+    background: white;
+}
+
+.envelope {
+    width: min(320px, 85vw);
+    height: 190px;
+    background: #f5a0be;
+    margin: 50px auto;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 15px 35px #e98bae44;
+    transition: .3s;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 115px solid #ed82a8;
+    transform-origin: top;
+    transition: .6s;
+    z-index: 2;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope span {
+    font-size: 55px;
+    z-index: 1;
+}
+
+.letter {
+    display: none;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 40px 30px;
+    background: #fff3f7;
+    border: 1px solid #f8d6e4;
+    border-radius: 20px;
+    line-height: 2.1;
+    animation: appear .8s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+.letter h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: var(--rose);
+    margin-bottom: 20px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Memories */
+
+.gallery {
+    background: linear-gradient(135deg, #fff0f5, #ffe6ef);
+}
+
+.photos {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+}
+
+.photo {
+    background: white;
+    padding: 12px 12px 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px #bd789522;
+    transition: .4s;
+}
+
+.photo:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.photo:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo:hover {
+    transform: translateY(-10px) rotate(0);
+    box-shadow: 0 20px 40px #bd789544;
+}
+
+.photo img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+    background: #ffe5ef;
+}
+
+.photo p {
+    margin-top: 18px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #d94f83;
+}
+
+/* Reasons */
+
+.reasons {
+    background: white;
+}
+
+.reason-grid {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.reason {
+    background: #fff2f7;
+    border: 1px solid #f9dce8;
+    padding: 35px 22px;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.reason:hover {
+    transform: translateY(-8px);
+    background: #ffe6ef;
+}
+
+.reason .emoji {
+    font-size: 42px;
+}
+
+.reason h3 {
+    margin: 15px 0;
+    color: #d94f83;
+}
+
+.reason p {
+    font-size: 13px;
+    color: #956b7e;
+    line-height: 1.8;
+}
+
+/* Final */
+
+.final {
+    background: linear-gradient(135deg, #ffe9f1, #f9d0e1);
+}
+
+.cake {
+    font-size: 110px;
+    margin: 30px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+.final-message {
+    max-width: 650px;
+    margin: 35px auto 0;
+    line-height: 2;
+    color: #88556d;
+    background: #ffffffaa;
+    border-radius: 25px;
+    padding: 35px;
+}
+
+/* Footer */
+
+footer {
+    background: #421b32;
+    color: #ffd9e8;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Music */
+
+.music-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: #e94d86;
+    color: white;
+    font-size: 23px;
+    z-index: 200;
+    box-shadow: 0 5px 20px #e94d8666;
+}
+
+@media(max-width:600px) {
+
+    section {
+        padding: 65px 18px;
+    }
+
+    .nav {
+        gap: 15px;
+    }
+
+    .nav a {
+        font-size: 11px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .photo img {
+        height: 300px;
+    }
+
+    .final-message {
+        padding: 25px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+    ♪
+</button>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-decoration">💗 🌸 💗</div>
+
+    <div class="hero-small">
+        A SPECIAL DAY FOR SOMEONE SPECIAL
+    </div>
+
+    <h1>
+        Happy Birthday<br>
+        My Love ❤️
+    </h1>
+
+    <p>
+        Today the world celebrates you,
+        and my heart celebrates having you.
+    </p>
+
+    <button class="primary-btn" onclick="startSurprise()">
+        Open Your Surprise 💌
+    </button>
+
+</section>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+
+    <a href="#home">HOME</a>
+    <a href="#letter">LOVE LETTER</a>
+    <a href="#memories">MEMORIES</a>
+    <a href="#reasons">WHY I LOVE YOU</a>
+    <a href="#final">SURPRISE</a>
+
+</nav>
+
+<!-- LETTER -->
+<section class="letter-section" id="letter">
+
+    <h2 class="section-title">
+        A Letter For You
+    </h2>
+
+    <p class="subtitle">
+        Something from my heart ❤️
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <span>💌</span>
+    </div>
+
+    <p id="openHint">
+        Tap the envelope to open your letter
+    </p>
+
+    <div class="letter" id="loveLetter">
+
+        <h3>My Dearest Love,</h3>
+
+        <p>
+            Happy Birthday, sweetheart! ❤️
+
+            <br><br>
+
+            I don't know if words will ever be enough
+            to explain how special you are to me.
+
+            Every little moment with you means so much.
+
+            Your smile makes my days brighter,
+            your happiness makes me happy,
+            and having you in my life is one of
+            my favourite things.
+
+            <br><br>
+
+            On your special day, I wish you endless
+            happiness, beautiful memories, success,
+            good health and everything your heart desires.
+
+            <br><br>
+
+            I hope I can keep making you smile,
+            keep creating memories with you,
+            and keep reminding you how much
+            you mean to me.
+
+            <br><br>
+
+            I love you more than words can explain.
+
+            <br><br>
+
+            Forever yours ❤️
+
+        </p>
+
+        <h3>With Love ❤️</h3>
+
+    </div>
+
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gallery" id="memories">
+
+    <h2 class="section-title">
+        Our Beautiful Memories
+    </h2>
+
+    <p class="subtitle">
+        Every picture tells a little story of us.
+    </p>
+
+    <div class="photos">
+
+        <div class="photo">
+            <img src="./images%20bday/bday1.jpeg"
+                 alt="Our memory 1">
+            <p>My Favourite Memory ❤️</p>
+        </div>
+
+        <div class="photo">
+            <img src="./images%20bday/bday2.jpeg"
+                 alt="Our memory 2">
+            <p>Your Beautiful Smile 💕</p>
+        </div>
+
+        <div class="photo">
+            <img src="./images%20bday/bday3.jpeg"
+                 alt="Our memory 3">
+            <p>Our Special Moments 🌸</p>
+        </div>
+
+        <div class="photo">
+            <img src="./images%20bday/bday4.jpeg"
+                 alt="Our memory 4">
+            <p>Forever Together ❤️</p>
+        </div>
+
+        <div class="photo">
+            <img src="./images%20bday/bday5.jpeg"
+                 alt="Our memory 5">
+            <p>My Happiness 🥰</p>
+        </div>
+
+        <div class="photo">
+            <img src="./images%20bday/bday6.jpeg"
+                 alt="Our memory 6">
+            <p>My Favourite Person 💗</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REASONS -->
+<section class="reasons" id="reasons">
+
+    <h2 class="section-title">
+        Why I Love You
+    </h2>
+
+    <p class="subtitle">
+        A few reasons, out of a million.
+    </p>
+
+    <div class="reason-grid">
+
+        <div class="reason">
+            <div class="emoji">😊</div>
+            <h3>Your Smile</h3>
+            <p>
+                Your smile can make even my hardest
+                days better.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="emoji">💗</div>
+            <h3>Your Heart</h3>
+            <p>
+                The kindness and love you show
+                make you beautiful.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="emoji">🌸</div>
+            <h3>Your Personality</h3>
+            <p>
+                I love all the little things
+                that make you YOU.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="emoji">🥰</div>
+            <h3>Our Moments</h3>
+            <p>
+                Even the simplest moments
+                become special with you.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="emoji">❤️</div>
+            <h3>Your Love</h3>
+            <p>
+                You make me feel lucky
+                in ways I cannot describe.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="emoji">♾️</div>
+            <h3>Simply You</h3>
+            <p>
+                I don't need a reason.
+                I just love you.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL SURPRISE -->
+<section class="final" id="final">
+
+    <h2 class="section-title">
+        Make A Wish, My Love!
+    </h2>
+
+    <p class="subtitle">
+        This little surprise is just for you 🎂
+    </p>
+
+    <div class="cake">
+        🎂
+    </div>
+
+    <button class="primary-btn" onclick="celebrate()">
+        Blow The Candles 🎉
+    </button>
+
+    <div class="final-message" id="finalMessage">
+
+        <h2 class="section-title">
+            Happy Birthday ❤️
+        </h2>
+
+        May your life always be filled with love,
+        laughter, endless opportunities and beautiful
+        moments.
+
+        <br><br>
+
+        Thank you for being you.
+        I am so lucky to have you.
+
+        <br><br>
+
+        I love you, today and always. ❤️
+
+    </div>
+
+</section>
+
+<footer>
+
+    Made with ❤️ for the most special girl in my world.
+
+    <br><br>
+
+    Forever & Always ♾️
+
+</footer>
+
+<script>
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement('div');
+
+    heart.className = 'heart';
+
+    const hearts = ['❤️', '💕', '💗', '💖', '🌸'];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + 'px';
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+
+// START SURPRISE
+
+function startSurprise() {
+
+    document.getElementById('letter').scrollIntoView({
+        behavior: 'smooth'
+    });
+
+}
+
+
+// OPEN LOVE LETTER
+
+function openLetter() {
+
+    const envelope = document.getElementById('envelope');
+
+    const letter = document.getElementById('loveLetter');
+
+    envelope.classList.add('open');
+
+    letter.classList.add('show');
+
+    document.getElementById('openHint').innerText =
+        'A little message from my heart ❤️';
+
+    letter.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+}
+
+
+// BACKGROUND MUSIC
+
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    const music = document.getElementById('music');
+
+    const button = document.getElementById('musicBtn');
+
+    if (!musicPlaying) {
+
+        music.play().then(() => {
+
+            musicPlaying = true;
+
+            button.innerHTML = '♫';
+
+        }).catch(() => {
+
+            alert('Please add music.mp3 to your website folder.');
+
+        });
+
+    } else {
+
+        music.pause();
+
+        musicPlaying = false;
+
+        button.innerHTML = '♪';
+
+    }
+
+}
+
+
+// BIRTHDAY CELEBRATION
+
+function celebrate() {
+
+    for (let i = 0; i < 120; i++) {
+
+        const confetti = document.createElement('div');
+
+        const items = ['❤️', '🎉', '✨', '💖', '🌸'];
+
+        confetti.innerHTML =
+            items[Math.floor(Math.random() * items.length)];
+
+        confetti.style.position = 'fixed';
+
+        confetti.style.left = Math.random() * 100 + 'vw';
+
+        confetti.style.top = '-30px';
+
+        confetti.style.fontSize = '22px';
+
+        confetti.style.zIndex = '300';
+
+        confetti.style.pointerEvents = 'none';
+
+        confetti.style.transition =
+            (2 + Math.random() * 3) + 's linear';
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+
+            confetti.style.transform =
+                `translateY(${window.innerHeight + 100}px) rotate(720deg)`;
+
+            confetti.style.opacity = '0';
+
+        }, 50);
+
+        setTimeout(() => confetti.remove(), 5500);
+
+    }
+
+    document.getElementById('finalMessage').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+}
+
+</script>
+
+</body>
+</html>
